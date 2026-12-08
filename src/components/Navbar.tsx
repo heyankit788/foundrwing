@@ -13,11 +13,12 @@ interface NavbarProps {
 export function Navbar({ activeSubdomain, onResetWing, basePath = "" }: NavbarProps) {
   const [drawerOpen, setDrawerOpen] = useState(false);
 
+  const isSubpage = basePath === "/";
   const navItems = [
-    { label: "Wings", href: `${basePath}#wings` },
-    { label: "Purpose", href: `${basePath}#purpose` },
-    { label: "Domains", href: `${basePath}#directory` },
-    { label: "Chapters", href: `${basePath}#chapters` },
+    { label: "Wings", hash: "#wings" },
+    { label: "Purpose", hash: "#purpose" },
+    { label: "Domains", hash: "#directory" },
+    { label: "Chapters", hash: "#chapters" },
   ];
 
   return (
@@ -62,17 +63,29 @@ export function Navbar({ activeSubdomain, onResetWing, basePath = "" }: NavbarPr
           </Link>
 
           <nav className="nav-pill" aria-label="Primary">
-            {navItems.map((item) => (
-              <a key={item.label} href={item.href}>
-                {item.label}
-              </a>
-            ))}
+            {navItems.map((item) =>
+              isSubpage ? (
+                <Link key={item.label} href={`/${item.hash}`}>
+                  {item.label}
+                </Link>
+              ) : (
+                <a key={item.label} href={item.hash}>
+                  {item.label}
+                </a>
+              )
+            )}
           </nav>
 
           <div className="nav-actions">
-            <a className="btn btn--quiet nav-cta" href={`${basePath}#join`}>
-              Join Wing
-            </a>
+            {isSubpage ? (
+              <Link className="btn btn--quiet nav-cta" href="/#join">
+                Join Wing
+              </Link>
+            ) : (
+              <a className="btn btn--quiet nav-cta" href="#join">
+                Join Wing
+              </a>
+            )}
             <button
               className="nav-toggle"
               type="button"
@@ -102,15 +115,33 @@ export function Navbar({ activeSubdomain, onResetWing, basePath = "" }: NavbarPr
             <ul className="mobile-drawer__list">
               {navItems.map((item) => (
                 <li key={item.label}>
-                  <a href={item.href} onClick={() => setDrawerOpen(false)}>
-                    {item.label}
-                  </a>
+                  {isSubpage ? (
+                    <Link
+                      href={`/${item.hash}`}
+                      onClick={() => setDrawerOpen(false)}
+                    >
+                      {item.label}
+                    </Link>
+                  ) : (
+                    <a
+                      href={item.hash}
+                      onClick={() => setDrawerOpen(false)}
+                    >
+                      {item.label}
+                    </a>
+                  )}
                 </li>
               ))}
               <li>
-                <a href={`${basePath}#join`} onClick={() => setDrawerOpen(false)}>
-                  Join FoundrWing
-                </a>
+                {isSubpage ? (
+                  <Link href="/#join" onClick={() => setDrawerOpen(false)}>
+                    Join FoundrWing
+                  </Link>
+                ) : (
+                  <a href="#join" onClick={() => setDrawerOpen(false)}>
+                    Join FoundrWing
+                  </a>
+                )}
               </li>
             </ul>
           </div>

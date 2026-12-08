@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { BRAND } from "@/data/wings";
 
 interface FooterProps {
@@ -5,6 +6,14 @@ interface FooterProps {
 }
 
 export function Footer({ basePath = "" }: FooterProps) {
+  const isSubpage = basePath === "/";
+  const sectionLinks = [
+    { label: "Wings", hash: "#wings" },
+    { label: "Purpose", hash: "#purpose" },
+    { label: "Domains", hash: "#directory" },
+    { label: "Chapters", hash: "#chapters" },
+  ];
+
   return (
     <footer className="site-footer">
       <div className="container">
@@ -21,18 +30,15 @@ export function Footer({ basePath = "" }: FooterProps) {
           </div>
 
           <ul className="footer-links">
-            <li>
-              <a href={`${basePath}#wings`}>Wings</a>
-            </li>
-            <li>
-              <a href={`${basePath}#purpose`}>Purpose</a>
-            </li>
-            <li>
-              <a href={`${basePath}#directory`}>Domains</a>
-            </li>
-            <li>
-              <a href={`${basePath}#chapters`}>Chapters</a>
-            </li>
+            {sectionLinks.map((item) => (
+              <li key={item.label}>
+                {isSubpage ? (
+                  <Link href={`/${item.hash}`}>{item.label}</Link>
+                ) : (
+                  <a href={item.hash}>{item.label}</a>
+                )}
+              </li>
+            ))}
             <li>
               <a
                 href={BRAND.instagramUrl}
