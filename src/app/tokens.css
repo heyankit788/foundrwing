@@ -40,9 +40,9 @@
   --color-coral: oklch(70% 0.19 22);
   --color-discord: oklch(61% 0.19 272);
 
-  --font-display: var(--font-jakarta, "Plus Jakarta Sans"), ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
   --font-body: var(--font-display);
-  --font-outlier: var(--font-ibm-plex-mono, "IBM Plex Mono"), ui-monospace, monospace;
+  --font-outlier: "IBM Plex Mono", ui-monospace, monospace;
   --radius-card: 16px;
   --radius-control: 10px;
   --radius-pill: 999px;
