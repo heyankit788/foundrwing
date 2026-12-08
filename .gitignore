@@ -1,0 +1,9 @@
+.hallmark/
+.next/
+.data/
+out/
+node_modules/
+next-env.d.ts
+*.tsbuildinfo
+.DS_Store
+Thumbs.db
