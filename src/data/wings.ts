@@ -30,6 +30,8 @@ export interface RoadmapMilestone {
   readonly status: "Active" | "Upcoming" | "Roadmap";
 }
 
+const BASE_PATH = process.env.NEXT_PUBLIC_BASE_PATH || "";
+
 export const BRAND = {
   name: "FoundrWing",
   tagline: "One home, built in wings.",
@@ -37,10 +39,10 @@ export const BRAND = {
   instagramUrl: "https://www.instagram.com/foundrwing/",
   githubRepo: "heyankit788/foundrwing",
   githubUrl: "https://github.com/heyankit788/foundrwing",
-  logoPath: "/assets/foundrwing-logo.svg",
-  markPath: "/assets/foundrwing-mark.svg",
-  ogPath: "/assets/foundrwing-logo.svg",
-  faviconPath: "/assets/favicon.svg",
+  logoPath: `${BASE_PATH}/assets/foundrwing-logo.svg`,
+  markPath: `${BASE_PATH}/assets/foundrwing-mark.svg`,
+  ogPath: `${BASE_PATH}/assets/foundrwing-logo.svg`,
+  faviconPath: `${BASE_PATH}/assets/favicon.svg`,
 } as const;
 
 export const WINGS: readonly WingDefinition[] = [

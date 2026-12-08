@@ -30,19 +30,28 @@ export function HeroSection() {
     }
 
     input.removeAttribute("aria-invalid");
+    const endpoint = process.env.NEXT_PUBLIC_WEBHOOK_URL;
+    if (!endpoint) {
+      setHelpState("notice");
+      setHelpText(
+        "Nothing was sent yet: connect NEXT_PUBLIC_WEBHOOK_URL or message @foundrwing on Instagram."
+      );
+      return;
+    }
+
     setSubmitting(true);
 
     try {
-      const response = await fetch("/api/join", {
+      const response = await fetch(endpoint, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ kind: "waitlist", email: trimmed }),
       });
-      const data = (await response.json()) as { message?: string };
-      setHelpState("notice");
+      setHelpState(response.ok ? "notice" : "error");
       setHelpText(
-        data.message ||
-          "Nothing was sent yet: connect FOUNDRWING_WEBHOOK_URL or message @foundrwing on Instagram."
+        response.ok
+          ? "Request sent. Watch your inbox or @foundrwing for next steps."
+          : "The invite endpoint did not accept the request. Try again or message @foundrwing."
       );
     } catch {
       setHelpState("error");
